@@ -1,10 +1,11 @@
 # Phoenix Song — current status
 
-## 2026-11-30 — GS-HOME-20261130, source qualified; publication pending
+## 2026-11-30 — GS-HOME-20261130, published and verified
 
 Selected task: the owner's homepage corrections, not the Family Connect queue.
 Working branch: `modernization/phoenix-song-20261119`.
-Production baseline: `217284fb2fd4c5ca04f0ad5a32a90edf77470210`, published 2026-11-19.
+Current production: `672a7e6c227791f9c5974af9e11ca436e5535731`, published at 14:10:58 UTC.
+Rollback predecessor: `217284fb2fd4c5ca04f0ad5a32a90edf77470210`.
 The server's historical Git HEAD is not its deployed source version.
 
 Guitar first, Russian below, meaningful music/speech icon, bold brand name,
@@ -18,7 +19,17 @@ Django check, migration drift check and synthetic tuner signal tests pass.
 Chromium EN/RU at 320/390/768/1024/1280/1440 passes layout, anchors, article
 links and tuner/metronome controls using a synthetic microphone, not real hardware.
 
-Remaining: source commit/push, exact-byte native qualification, private rollback
-snapshot, code-only installation, public HTTPS checks and publication receipt.
-No migration, dependency change or change to user data is required.
+The exact committed candidate passed the native-image suite; its source push and
+remote SHA were verified. All 19 installed files and private backup checksums were
+independently verified. Existing data in 24 tables, environment and PostgreSQL
+container/start time were preserved. Only school web was stopped/restarted.
+Public HTTPS passed the same 12 EN/RU viewport cases: the ribbon shows the latest
+three of ten published articles; the one published review remains available.
+No migration, image/dependency change or user-data modification was performed.
+Private rollback: `backups/home-refresh-20261130/` on the school server.
+
+No requested implementation remains. Real physical-microphone input is not tested;
+Chromium used a synthetic device. Existing third-party article-cover hosts can be
+slow; their availability is not guaranteed. The publication receipt and browser
+readiness adjustment are a separate documentation/test commit, not a new runtime.
 See [plan](PLAN.md) and [release record](phoenix-song/2026-11-30-home-refresh.md).

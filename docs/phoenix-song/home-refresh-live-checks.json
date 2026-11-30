@@ -1,0 +1,91 @@
+{
+  "site": "https://phoenix-song.com",
+  "runtime_source_sha": "672a7e6c227791f9c5974af9e11ca436e5535731",
+  "cases": [
+    {
+      "width": 320,
+      "language": "en",
+      "articles": 3,
+      "result": "PASS",
+      "microphone": "synthetic Chromium device only"
+    },
+    {
+      "width": 320,
+      "language": "ru",
+      "articles": 3,
+      "result": "PASS",
+      "microphone": "synthetic Chromium device only"
+    },
+    {
+      "width": 390,
+      "language": "en",
+      "articles": 3,
+      "result": "PASS",
+      "microphone": "synthetic Chromium device only"
+    },
+    {
+      "width": 390,
+      "language": "ru",
+      "articles": 3,
+      "result": "PASS",
+      "microphone": "synthetic Chromium device only"
+    },
+    {
+      "width": 768,
+      "language": "en",
+      "articles": 3,
+      "result": "PASS",
+      "microphone": "synthetic Chromium device only"
+    },
+    {
+      "width": 768,
+      "language": "ru",
+      "articles": 3,
+      "result": "PASS",
+      "microphone": "synthetic Chromium device only"
+    },
+    {
+      "width": 1024,
+      "language": "en",
+      "articles": 3,
+      "result": "PASS",
+      "microphone": "synthetic Chromium device only"
+    },
+    {
+      "width": 1024,
+      "language": "ru",
+      "articles": 3,
+      "result": "PASS",
+      "microphone": "synthetic Chromium device only"
+    },
+    {
+      "width": 1280,
+      "language": "en",
+      "articles": 3,
+      "result": "PASS",
+      "microphone": "synthetic Chromium device only"
+    },
+    {
+      "width": 1280,
+      "language": "ru",
+      "articles": 3,
+      "result": "PASS",
+      "microphone": "synthetic Chromium device only"
+    },
+    {
+      "width": 1440,
+      "language": "en",
+      "articles": 3,
+      "result": "PASS",
+      "microphone": "synthetic Chromium device only"
+    },
+    {
+      "width": 1440,
+      "language": "ru",
+      "articles": 3,
+      "result": "PASS",
+      "microphone": "synthetic Chromium device only"
+    }
+  ],
+  "private_evidence": "retained only on server; no database rows, environment or keys exported"
+}

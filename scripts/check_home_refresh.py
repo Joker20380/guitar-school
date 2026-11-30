@@ -22,7 +22,8 @@ with sync_playwright() as playwright:
             page = context.new_page()
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
-            response = page.goto(options.base_url + "/", wait_until="networkidle")
+            response = page.goto(options.base_url + "/", wait_until="domcontentloaded")
+            page.evaluate("document.fonts.ready")
             assert response.status == 200
             assert page.locator("html").get_attribute("lang") == language
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width, language, "overflow")
@@ -78,7 +79,7 @@ with sync_playwright() as playwright:
             if width in (390, 1440):
                 for section in ("directions", "community", "tuner"):
                     page.locator("#" + section).screenshot(path=str(options.output / f"{section}-{language}-{width}.png"), style=".site-header { visibility: hidden; }")
-            page.goto(options.base_url + "/journal/", wait_until="networkidle")
+            page.goto(options.base_url + "/journal/", wait_until="domcontentloaded")
             intro = page.locator(".journal-hero p").inner_text()
             assert intro.startswith("Твой путеводитель" if language == "ru" else "Your guide")
             if width <= 1280:
@@ -88,7 +89,8 @@ with sync_playwright() as playwright:
                 page.locator('.desktop-nav a[href="/#tuner"]').click()
             page.wait_for_url("**/#tuner")
             expect(page.locator("#startButton")).to_be_visible()
-            page.goto(options.base_url + "/tuner/", wait_until="networkidle")
+            page.goto(options.base_url + "/tuner/", wait_until="domcontentloaded")
+            page.evaluate("document.fonts.ready")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
             assert page.locator(".tuner-header h1").count() == 1
             assert not errors, errors

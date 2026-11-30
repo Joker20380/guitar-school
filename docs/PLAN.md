@@ -2,7 +2,9 @@
 
 ## Current priority
 
-**GS-MATERIAL-PREVIEW-20261130 — IN PROGRESS.**
+**GS-MATERIAL-PREVIEW-20261130 — COMPLETE, published and verified.**
+
+Production source: `e408c99c515e1d5ae159fe57c9c6bf3da5b7aae8`.
 
 Dependencies: deployed source `672a7e6`, private file access/storage and the existing
 EN/RU student-course page. Owner authorization is limited to the guitar-school
@@ -13,9 +15,9 @@ project on `186.246.51.201:/opt/apps/guitar-school`.
 - [x] Keep course access, private storage, safe MIME handling and separate tabs.
 - [x] Run focused access/media tests and full suite; report skipped checks.
 - [x] Verify actual PDF rendering, playback, new tabs/downloads and responsive cards.
-- [ ] Commit/push safe source and docs; verify exact remote SHA.
-- [ ] Test committed source in the native image; back up and install school only.
-- [ ] Verify installed bytes, preserved data and HTTPS; record rollback/runtime SHA.
+- [x] Commit/push safe source and docs; verify exact remote SHA.
+- [x] Test committed source in the native image; back up and install school only.
+- [x] Verify installed bytes, preserved data and HTTPS; record rollback/runtime SHA.
 
 Completion gate: genuine synthetic PDF visible in Chromium, no page overflow at
 320/390/768/1440 in EN/RU, functional audio/video and download controls, denied
@@ -24,6 +26,13 @@ external-document proxy, preserved data and a checked source rollback. Formats
 without a native browser viewer retain a clearly labeled download card; mobile
 PDF support and browser PDF preferences are not promised universally.
 Do not start unrelated work after completion.
+
+Gate passed: 92 passes/2 declared SQLite skips locally and in the native image,
+eight EN/RU browser cases, 18 installed-file hashes, private backup checksums,
+unchanged data fingerprints/environment/database container, live read-only PDF
+header checks and protected anonymous HTTPS access. No migration/dependency or
+user-data change; no claim of testing a real student's authenticated browser or
+every mobile PDF implementation. Existing-file live verification used HEAD only.
 
 ## Previous completed priority
 

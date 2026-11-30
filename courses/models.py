@@ -1,5 +1,6 @@
 import secrets
 import re
+from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 from django.conf import settings
@@ -12,7 +13,7 @@ from phonenumber_field.modelfields import PhoneNumberField
 from django.core.exceptions import ValidationError
 
 from .media import (
-    private_storage, private_material_path, public_image_path,
+    material_preview_type, private_storage, private_material_path, public_image_path,
     validate_image_extension, validate_image_size, validate_material_extension,
     validate_material_size, validate_resource_url, validate_video_extension,
 )
@@ -495,6 +496,21 @@ class MaterialBase(models.Model):
     @property
     def resource_url(self):
         return self.file.url if self.file else self.external_url
+
+    @property
+    def can_preview(self):
+        return bool(self.file and material_preview_type(self.file.name))
+
+    @property
+    def preview_kind(self):
+        content_type = material_preview_type(self.file.name) if self.file else None
+        if content_type == "application/pdf":
+            return "pdf"
+        return content_type.split("/", 1)[0] if content_type else ""
+
+    @property
+    def file_extension(self):
+        return Path(self.file.name).suffix.lstrip(".").upper() if self.file else ""
 
     def __str__(self):
         return self.title

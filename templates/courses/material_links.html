@@ -1,10 +1,25 @@
-<ul class="material-links">
+<ul class="material-links" role="list">
   {% for material in materials %}
-    <li>
-      <a class="course-inline-link" href="{{ material.resource_url }}"{% if material.external_url %} target="_blank" rel="noopener noreferrer"{% endif %}>
+    <li class="material-card">
+      <div class="material-card-heading">
+        <span class="material-format">{% if material.file %}{{ material.file_extension }}{% else %}LINK{% endif %}</span>
+      <a class="course-inline-link" href="{{ material.resource_url }}" target="_blank" rel="noopener noreferrer">
         {{ material.title }}
       </a>
-      <span class="material-kind">{% if material.file %}Download file{% else %}Open resource{% endif %}</span>
+      </div>
+      {% include "courses/material_preview.html" %}
+      {% if material.file and not material.can_preview %}
+        <div class="material-file-placeholder" aria-hidden="true">{{ material.file_extension }}</div>
+        <p class="material-note">Download this file to open it in a compatible app.</p>
+      {% elif not material.file %}
+        <p class="material-note">External resource — opens on its original website.</p>
+      {% endif %}
+      <div class="material-actions">
+        {% if material.can_preview or material.external_url %}
+          <a class="material-action" href="{{ material.resource_url }}" target="_blank" rel="noopener noreferrer">Open in a new tab</a>
+        {% endif %}
+        {% if material.file %}<a class="material-action" href="{{ material.resource_url }}?download=1">Download file</a>{% endif %}
+      </div>
     </li>
   {% endfor %}
 </ul>

@@ -1,5 +1,27 @@
 # Phoenix Song — current status
 
+## 2026-11-30 — GS-MATERIAL-PREVIEW-20261130, in progress
+
+Selected owner request: uploaded PDFs should open separately, and all lesson
+materials should be visibly represented inside the lesson, not just download rows.
+Working branch: `modernization/phoenix-song-20261119`.
+Current production remains `672a7e6c227791f9c5974af9e11ca436e5535731` until installation.
+No changes to neighboring services or Family Connect are authorized by this task.
+
+Implemented: safe inline MIME allowlist, explicit downloads, new-tab actions,
+PDF/text frames, image previews, audio/video players and fallback file/link cards
+in both languages, retaining all private-course access checks. No model migration
+or dependency change. Source publication, native-image validation and installation
+are pending; the predecessor is not to be reset to the server's historical Git HEAD.
+
+Local suite: 94 tests, 92 passed, 2 PostgreSQL-only concurrency tests skipped.
+Migration drift check passed. Chromium EN/RU at 320/390/768/1440 passed PDF
+viewing, new-tab/download actions, media playback and overflow checks using only
+synthetic files and a temporary database. Rollback and exact installation evidence
+will be recorded in [release record](phoenix-song/2026-11-30-material-previews.md).
+
+## Previous completed task
+
 ## 2026-11-30 — GS-HOME-20261130, published and verified
 
 Selected task: the owner's homepage corrections, not the Family Connect queue.

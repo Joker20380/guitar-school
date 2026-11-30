@@ -47,18 +47,114 @@ class MediaTests(TestCase):
     def body(self, response):
         return b"".join(response.streaming_content) if response.streaming else response.content
 
-    def test_files_are_stored_outside_public_media_and_download_with_original_name(self):
+    def test_private_pdfs_open_inline_with_original_name(self):
         self.assertTrue(Path(self.material.file.path).is_relative_to(self.paths / "private"))
         self.assertNotIn("/media/", self.material.file.url)
         self.client.force_login(self.student)
         for item in (self.material, self.course_material):
             response = self.client.get(item.file.url)
             self.assertEqual(response.status_code, 200)
-            self.assertIn("attachment;", response["Content-Disposition"])
+            self.assertIn("inline;", response["Content-Disposition"])
+            self.assertEqual(response["Content-Type"], "application/pdf")
             self.assertIn(Path(item.file.name).name, response["Content-Disposition"])
             self.assertIn("no-store", response["Cache-Control"])
             self.assertEqual(response["X-Content-Type-Options"], "nosniff")
+            self.assertEqual(response["X-Frame-Options"], "SAMEORIGIN")
+            self.assertIn("sandbox", response["Content-Security-Policy"])
             self.assertEqual(self.body(response), b"%PDF-1.4 test document")
+
+    def test_explicit_download_retains_pdf_content_and_filename(self):
+        self.client.force_login(self.student)
+        for item in (self.material, self.course_material):
+            response = self.client.get(item.file.url, {"download": "1"})
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response["Content-Type"], "application/pdf")
+            self.assertIn("attachment;", response["Content-Disposition"])
+            self.assertIn(Path(item.file.name).name, response["Content-Disposition"])
+            self.assertEqual(self.body(response), b"%PDF-1.4 test document")
+
+    def test_pdf_preview_supports_ranges_and_head(self):
+        self.client.force_login(self.student)
+        for item in (self.material, self.course_material):
+            response = self.client.get(item.file.url, HTTP_RANGE="bytes=0-4")
+            self.assertEqual(response.status_code, 206)
+            self.assertEqual(response["Content-Type"], "application/pdf")
+            self.assertIn("inline;", response["Content-Disposition"])
+            self.assertEqual(response["Content-Range"], f"bytes 0-4/{item.file.size}")
+            self.assertEqual(self.body(response), b"%PDF-")
+            response = self.client.head(item.file.url)
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response["Content-Type"], "application/pdf")
+            self.assertEqual(response["Content-Length"], str(item.file.size))
+            self.assertIn("inline;", response["Content-Disposition"])
+            self.assertEqual(self.body(response), b"")
+
+    def test_browser_formats_use_explicit_safe_mime_types(self):
+        self.client.force_login(self.student)
+        for filename, content_type in (
+            ("NOTES.PDF", "application/pdf"),
+            ("notes.txt", "text/plain; charset=utf-8"),
+            ("score.jpg", "image/jpeg"),
+            ("score.jpeg", "image/jpeg"),
+            ("score.png", "image/png"),
+            ("score.webp", "image/webp"),
+            ("track.mp3", "audio/mpeg"),
+            ("track.wav", "audio/wav"),
+            ("track.ogg", "audio/ogg"),
+            ("track.m4a", "audio/mp4"),
+            ("track.flac", "audio/flac"),
+            ("lesson.mp4", "video/mp4"),
+            ("lesson.webm", "video/webm"),
+        ):
+            with self.subTest(filename=filename):
+                material = LessonMaterial.objects.create(lesson=self.lesson, title=filename, file=upload(filename))
+                self.assertTrue(material.can_preview)
+                response = self.client.get(material.file.url)
+                self.assertEqual(response["Content-Type"], content_type)
+                self.assertIn("inline;", response["Content-Disposition"])
+                self.assertEqual(response["X-Content-Type-Options"], "nosniff")
+                self.assertIn("sandbox", response["Content-Security-Policy"])
+                response.close()
+
+    def test_unsupported_or_active_formats_remain_attachments(self):
+        self.client.force_login(self.student)
+        for filename in ("notes.docx", "notes.zip", "notes.gp5", "notes.html", "notes.svg", "notes.pdf.html"):
+            with self.subTest(filename=filename):
+                material = LessonMaterial.objects.create(lesson=self.lesson, title=filename, file=upload(filename, b"<script>alert(1)</script>"))
+                self.assertFalse(material.can_preview)
+                response = self.client.get(material.file.url)
+                self.assertEqual(response["Content-Type"], "application/octet-stream")
+                self.assertIn("attachment;", response["Content-Disposition"])
+                self.assertEqual(response["X-Content-Type-Options"], "nosniff")
+                response.close()
+
+    def test_preview_download_and_head_share_access_checks(self):
+        for user, expected_status in ((None, 302), (self.other, 404)):
+            if user:
+                self.client.force_login(user)
+            for item in (self.material, self.course_material):
+                for parameters in ({}, {"download": "1"}):
+                    self.assertEqual(self.client.get(item.file.url, parameters, HTTP_RANGE="bytes=0-4").status_code, expected_status)
+                    self.assertEqual(self.client.head(item.file.url, parameters).status_code, expected_status)
+
+    def test_material_cards_show_previews_and_keep_external_resources_unembedded(self):
+        self.client.force_login(self.student)
+        for filename in ("score.png", "track.mp3", "clip.webm", "notes.txt", "tabs.gp5"):
+            LessonMaterial.objects.create(lesson=self.lesson, title=filename, file=upload(filename))
+        LessonMaterial.objects.create(lesson=self.lesson, title="External score", external_url="https://example.com/score.pdf")
+        for language in ("en", "ru"):
+            self.client.cookies["phoenix_songs_language"] = language
+            response = self.client.get(reverse("courses:student_course", args=[self.course.slug]))
+            self.assertContains(response, 'class="material-card"', count=8)
+            self.assertContains(response, 'class="material-preview-document"', count=2)
+            self.assertContains(response, 'class="material-preview-image"')
+            self.assertContains(response, 'class="material-preview-audio" controls preload="none"')
+            self.assertContains(response, 'class="material-preview-video" controls preload="metadata" playsinline')
+            self.assertContains(response, 'class="material-preview-document material-preview-text"')
+            self.assertContains(response, 'loading="lazy" sandbox')
+            self.assertContains(response, 'class="material-file-placeholder" aria-hidden="true">GP5</div>')
+            self.assertContains(response, 'href="https://example.com/score.pdf" target="_blank" rel="noopener noreferrer"')
+            self.assertNotContains(response, 'src="https://example.com/score.pdf"')
 
     def test_anonymous_and_unenrolled_cannot_download(self):
         for url in (self.material.file.url, self.course_material.file.url, self.lesson.video_file.url):
@@ -212,6 +308,10 @@ class MediaTests(TestCase):
             self.assertContains(response, "Private notes")
             self.assertContains(response, "Course handbook")
             self.assertContains(response, "External folder")
+            for item in (self.material, self.course_material):
+                self.assertContains(response, f'href="{item.file.url}" target="_blank" rel="noopener noreferrer"')
+                self.assertContains(response, f'href="{item.file.url}?download=1"')
+            self.assertContains(response, "Открыть в новой вкладке" if lang == "ru" else "Open in a new tab")
             self.assertContains(response, 'href="https://example.com/notes"')
             self.assertContains(response, "&lt;script&gt;")
             self.assertContains(response, '<video class="lesson-uploaded-video"')

@@ -1,5 +1,4 @@
-"""Authenticated downloads, including byte ranges for lesson video playback."""
-import mimetypes
+"""Authenticated material previews and downloads with byte-range support."""
 import re
 from pathlib import Path
 
@@ -10,6 +9,7 @@ from django.utils.http import content_disposition_header
 from django.views.decorators.http import require_safe
 
 from .access import resolve_course_access
+from .media import material_preview_type
 from .models import CourseMaterial, Lesson, LessonMaterial
 
 
@@ -26,19 +26,21 @@ def _stream_range(file, start, length):
         file.close()
 
 
-def _file_response(request, field, video=False):
+def _file_response(request, field):
     try:
         file = field.open("rb")
         size = field.size
     except (FileNotFoundError, OSError):
         raise Http404("Файл не найден")
     filename = Path(field.name).name
-    # Arbitrary documents are downloaded, never executed as same-origin HTML.
-    content_type = (mimetypes.guess_type(filename)[0] or "application/octet-stream") if video else "application/octet-stream"
+    preview_type = material_preview_type(filename)
+    as_attachment = not preview_type or request.GET.get("download") == "1"
+    content_type = preview_type or "application/octet-stream"
     headers = {
-        "Content-Disposition": content_disposition_header(not video, filename),
+        "Content-Disposition": content_disposition_header(as_attachment, filename),
         "X-Content-Type-Options": "nosniff",
         "Content-Security-Policy": "default-src 'none'; sandbox",
+        "X-Frame-Options": "SAMEORIGIN",
         "Accept-Ranges": "bytes",
         "Cache-Control": "private, no-store",
         "Vary": "Cookie",
@@ -65,14 +67,13 @@ def _file_response(request, field, video=False):
     if request.method == "HEAD":
         file.close()
         return HttpResponse(content_type=content_type, headers={**headers, "Content-Length": str(size)})
-    return FileResponse(file, as_attachment=not video, filename=filename, content_type=content_type, headers=headers)
+    return FileResponse(file, as_attachment=as_attachment, filename=filename, content_type=content_type, headers=headers)
 
 
 @login_required
 @require_safe
 def private_file(request, name):
     material = CourseMaterial.objects.select_related("course").filter(file=name).first()
-    video = False
     if material:
         course, published, field = material.course, material.is_published, material.file
     else:
@@ -86,7 +87,6 @@ def private_file(request, name):
             if not material:
                 raise Http404
             course, published, field = material.course, material.is_published, material.video_file
-            video = True
 
     opts = material._meta
     can_manage = request.user.is_active and request.user.is_staff and (
@@ -95,6 +95,6 @@ def private_file(request, name):
     )
     if not can_manage and (not published or not resolve_course_access(request.user, course.slug).allowed):
         raise Http404
-    response = _file_response(request, field, video=video)
+    response = _file_response(request, field)
     patch_cache_control(response, private=True, no_store=True)
     return response

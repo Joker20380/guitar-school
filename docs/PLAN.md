@@ -2,6 +2,31 @@
 
 ## Current priority
 
+**GS-MATERIAL-PREVIEW-20261130 — IN PROGRESS.**
+
+Dependencies: deployed source `672a7e6`, private file access/storage and the existing
+EN/RU student-course page. Owner authorization is limited to the guitar-school
+project on `186.246.51.201:/opt/apps/guitar-school`.
+
+- [x] Open browser-supported materials inline with an explicit download action.
+- [x] Show PDF/text/image previews, audio/video players and other-file/link cards.
+- [x] Keep course access, private storage, safe MIME handling and separate tabs.
+- [x] Run focused access/media tests and full suite; report skipped checks.
+- [x] Verify actual PDF rendering, playback, new tabs/downloads and responsive cards.
+- [ ] Commit/push safe source and docs; verify exact remote SHA.
+- [ ] Test committed source in the native image; back up and install school only.
+- [ ] Verify installed bytes, preserved data and HTTPS; record rollback/runtime SHA.
+
+Completion gate: genuine synthetic PDF visible in Chromium, no page overflow at
+320/390/768/1440 in EN/RU, functional audio/video and download controls, denied
+anonymous/expired/unpublished access, no public exposure of private files, no
+external-document proxy, preserved data and a checked source rollback. Formats
+without a native browser viewer retain a clearly labeled download card; mobile
+PDF support and browser PDF preferences are not promised universally.
+Do not start unrelated work after completion.
+
+## Previous completed priority
+
 **GS-HOME-20261130 — COMPLETE, published and verified on 2026-11-30.**
 
 Production source: `672a7e6c227791f9c5974af9e11ca436e5535731`.

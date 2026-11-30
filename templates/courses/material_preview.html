@@ -1,0 +1,15 @@
+{% with kind=material.preview_kind %}
+  {% if kind == "pdf" %}
+    <iframe class="material-preview-document" src="{{ material.resource_url }}#view=FitH&amp;navpanes=0" title="{{ material.title }}" loading="lazy"></iframe>
+  {% elif kind == "image" %}
+    <a class="material-preview-image" href="{{ material.resource_url }}" target="_blank" rel="noopener noreferrer">
+      <img src="{{ material.resource_url }}" alt="{{ material.title }}" loading="lazy">
+    </a>
+  {% elif kind == "audio" %}
+    <audio class="material-preview-audio" controls preload="none" src="{{ material.resource_url }}"></audio>
+  {% elif kind == "video" %}
+    <video class="material-preview-video" controls preload="metadata" playsinline src="{{ material.resource_url }}"></video>
+  {% elif kind == "text" %}
+    <iframe class="material-preview-document material-preview-text" src="{{ material.resource_url }}" title="{{ material.title }}" loading="lazy" sandbox></iframe>
+  {% endif %}
+{% endwith %}

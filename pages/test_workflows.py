@@ -62,8 +62,10 @@ class ContentWorkflowTests(TestCase):
         manual.refresh_from_db()
         self.assertTrue(manual.is_published)
 
-    def test_no_reviews_means_no_empty_home_block_and_only_students_submit(self):
-        self.assertNotContains(self.client.get("/"), 'id="reviews"')
+    def test_no_reviews_keeps_anchor_without_cards_and_only_students_submit(self):
+        response = self.client.get("/")
+        self.assertContains(response, 'id="reviews"')
+        self.assertNotContains(response, 'class="review-card"')
         self.assertEqual(self.client.get(reverse("pages:submit_review")).status_code, 302)
         stranger = get_user_model().objects.create_user("no-enrollment")
         self.client.force_login(stranger)

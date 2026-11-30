@@ -5,7 +5,7 @@
 {% block extra_css %}<link rel="stylesheet" href="{% static 'journal/css/journal.css' %}">{% endblock %}
 {% block content %}
 <section class="journal-page"><div class="container">
-  <header class="journal-hero"><span class="section-kicker">Phoenix Song</span><h1>Наш блог</h1><p>Истории, практика гитары, песни и идеи нашего музыкального сообщества.</p></header>
+  <header class="journal-hero"><span class="section-kicker">Phoenix Song</span><h1>Наш блог</h1><p>Твой путеводитель по музыке со всего мира. Открывай новых исполнителей, знакомься с музыкальными культурами, узнавай увлекательные факты, находи полезные музыкальные советы и вдохновение!</p></header>
   {% if articles %}<div class="journal-grid">
     {% for article in articles %}<article class="journal-card">
       {% if article.photo %}<a href="{{ article.get_absolute_url }}"><img src="{{ article.photo }}" alt="{{ article.title_ru|default:article.title }}" loading="lazy"></a>{% endif %}

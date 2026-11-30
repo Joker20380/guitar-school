@@ -3,11 +3,13 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.http import HttpResponseForbidden
 from django.db.models import Q
+from django.db.models.functions import Coalesce
 from django.utils import timezone
 from django.utils.translation import get_language
 from django.templatetags.static import static
 from config.i18n import bilingual as bt
 from courses.models import CourseEnrollment
+from journal.models import Article
 from .content import HOME_COPY
 from .models import Review
 from .forms import ReviewForm
@@ -19,7 +21,13 @@ def favicon(request):
 
 def home(request):
     language = "ru" if get_language() == "ru" else "en"
-    return render(request, "home.html", {"copy": HOME_COPY[language], "reviews": Review.objects.filter(is_published=True)[:6]})
+    return render(request, "home.html", {
+        "copy": HOME_COPY[language],
+        "reviews": Review.objects.filter(is_published=True)[:6],
+        "latest_articles": Article.objects.filter(is_published=True).order_by(
+            Coalesce("published_at", "created_at").desc(), "-pk",
+        )[:3],
+    })
 
 
 def reviews(request):

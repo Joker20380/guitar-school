@@ -1,0 +1,17 @@
+{% load copy %}
+{% if latest_articles %}
+<div class="home-articles" role="region" aria-label="{% b 'Latest blog articles' 'Последние статьи блога' %}" tabindex="0">
+  {% for article in latest_articles %}
+  <article class="home-article">
+    {% if article.photo %}<a class="home-article-image" href="{{ article.get_absolute_url }}" tabindex="-1" aria-hidden="true"><img src="{{ article.photo }}" alt="" loading="lazy" width="480" height="270"></a>{% endif %}
+    <div class="home-article-copy">
+      <time datetime="{{ article.published_at|default:article.created_at|date:'c' }}">{{ article.published_at|default:article.created_at|date:'DATE_FORMAT' }}</time>
+      <h3><a href="{{ article.get_absolute_url }}">{% if LANGUAGE_CODE == 'ru' %}{{ article.title_ru|default:article.title }}{% else %}{{ article.title }}{% endif %}</a></h3>
+      {% if LANGUAGE_CODE == 'ru' %}{% if article.excerpt_ru or article.excerpt %}<p>{{ article.excerpt_ru|default:article.excerpt }}</p>{% endif %}{% elif article.excerpt %}<p>{{ article.excerpt }}</p>{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p class="blog-empty">{% b 'Our first articles are coming soon.' 'Первые статьи скоро появятся в блоге.' %}</p>
+{% endif %}

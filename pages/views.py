@@ -9,6 +9,7 @@ from django.utils.translation import get_language
 from django.templatetags.static import static
 from config.i18n import bilingual as bt
 from courses.models import CourseEnrollment
+from courses.catalog import public_course_cards
 from journal.models import Article
 from .content import HOME_COPY
 from .models import Review
@@ -16,13 +17,14 @@ from .forms import ReviewForm
 
 
 def favicon(request):
-    return redirect(static("images/branding/phoenix-emblem-60.webp"), permanent=True)
+    return redirect(static("images/branding/phoenix-icon-48.png"), permanent=True)
 
 
 def home(request):
     language = "ru" if get_language() == "ru" else "en"
     return render(request, "home.html", {
         "copy": HOME_COPY[language],
+        "course_cards": public_course_cards(request.user, limit=3),
         "reviews": Review.objects.filter(is_published=True)[:6],
         "latest_articles": Article.objects.filter(is_published=True).order_by(
             Coalesce("published_at", "created_at").desc(), "-pk",

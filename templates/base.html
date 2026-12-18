@@ -6,6 +6,15 @@
   <title>{% block title %}Phoenix Song{% endblock %}</title>
   <meta name="description" content="{% block description %}{% b 'Individual online music lessons, worldwide. Your first lesson is free.' 'Индивидуальные онлайн-занятия музыкой для людей из разных стран. Первый урок бесплатно.' %}{% endblock %}">
   {% block extra_meta %}{% endblock %}
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Phoenix Song">
+  <meta property="og:title" content="{% b 'Phoenix Song · Music school' 'Phoenix Song · Музыкальная школа' %}">
+  <meta property="og:description" content="{% b 'Individual online music lessons, worldwide.' 'Индивидуальные онлайн-занятия музыкой по всему миру.' %}">
+  <meta property="og:image" content="https://phoenix-song.com{% static 'images/branding/phoenix-og-1200x630.webp' %}">
+  <meta property="og:image:secure_url" content="https://phoenix-song.com{% static 'images/branding/phoenix-og-1200x630.webp' %}">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/branding/phoenix-icon-180.png' %}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/branding/phoenix-icon-32.png' %}">
+  <link rel="icon" type="image/png" sizes="48x48" href="{% static 'images/branding/phoenix-icon-48.png' %}">
   <link rel="icon" type="image/webp" href="{% static 'images/branding/phoenix-emblem-60.webp' %}">
   <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
   <link rel="stylesheet" href="{% static 'css/theme.css' %}">

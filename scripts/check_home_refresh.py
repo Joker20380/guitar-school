@@ -49,7 +49,7 @@ with sync_playwright() as playwright:
                 page.wait_for_timeout(200)
                 assert belt.evaluate("element => element.scrollLeft > 0")
                 belt.evaluate("element => element.scrollTo({left: 0, behavior: 'instant'})")
-            for anchor in ("reviews", "tuner"):
+            for anchor in ("directions", "reviews"):
                 if width <= 1280:
                     page.locator("[data-mobile-toggle]").click()
                     page.locator(f'#mobile-menu a[href="/#{anchor}"]').click()
@@ -84,10 +84,10 @@ with sync_playwright() as playwright:
             assert intro.startswith("Твой путеводитель" if language == "ru" else "Your guide")
             if width <= 1280:
                 page.locator("[data-mobile-toggle]").click()
-                page.locator('#mobile-menu a[href="/#tuner"]').click()
+                page.locator('#mobile-menu a[href="/#directions"]').click()
             else:
-                page.locator('.desktop-nav a[href="/#tuner"]').click()
-            page.wait_for_url("**/#tuner")
+                page.locator('.desktop-nav a[href="/#directions"]').click()
+            page.wait_for_url("**/#directions")
             expect(page.locator("#startButton")).to_be_visible()
             page.goto(options.base_url + "/tuner/", wait_until="domcontentloaded")
             page.evaluate("document.fonts.ready")

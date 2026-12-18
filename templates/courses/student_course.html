@@ -108,6 +108,7 @@
                       <div class="homework-box">
                         <strong>Homework</strong>
                         {{ row.lesson.homework|urlize|linebreaks }}
+                        {% include 'courses/homework_status.html' %}
                       </div>
                     {% endif %}
 

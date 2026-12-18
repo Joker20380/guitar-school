@@ -1,3 +1,3 @@
 {% extends 'base.html' %}{% load copy %}
-{% block title %}{% b 'Online lessons | Phoenix Song' 'Онлайн-занятия | Phoenix Song' %}{% endblock %}
-{% block content %}<section class="section"><div class="container narrow"><span class="section-kicker">Phoenix Song</span><h1>{% b 'Individual online lessons' 'Индивидуальные онлайн-занятия' %}</h1><p>{% b 'Explore Russian through music or guitar and musical creativity. Your first lesson is free.' 'Открой русский язык через музыку или гитару и музыкальное творчество. Первый урок — бесплатно.' %}</p><p><a class="btn btn-primary" href="/contacts/trial/">{% b 'Book a lesson' 'Записаться' %}</a></p><a class="text-link" href="/courses/my/">{% b 'Already a student? Open your learning area' 'Уже учишься у нас? Открыть кабинет' %}</a></div></section>{% endblock %}
+{% block title %}{% b 'Courses | Phoenix Song' 'Курсы | Phoenix Song' %}{% endblock %}
+{% block content %}<section class="section"><div class="container"><h1>{% b 'Courses' 'Курсы' %}</h1>{% include 'courses/public_cards.html' %}</div></section>{% endblock %}

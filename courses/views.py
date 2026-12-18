@@ -7,12 +7,15 @@ from django.contrib.auth.decorators import login_required
 from django.core import signing
 from django.core.mail import send_mail
 from django.shortcuts import get_object_or_404, redirect, render
+from django.http import Http404
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 from django.db.models import Prefetch
 from django.db import transaction
 
 from .access import resolve_course_access
+from .catalog import public_course_cards
+from .homework import homework_status
 from .forms import CourseRequestForm, TeacherRequestForm
 from .models import Course, CourseRequest, CourseEnrollment, Lesson, LessonProgress, Teacher, TeacherAssignment, TeacherRequest
 from .models import LessonMaterial
@@ -90,10 +93,8 @@ def send_course_request_notification(course_request):
 
 
 def course_list(request):
-    courses = Course.objects.filter(is_active=True, is_advertised=True).order_by("sort_order", "title")
-
     return render(request, "courses/course_list.html", {
-        "courses": courses,
+        "course_cards": public_course_cards(request.user),
     })
 
 
@@ -102,8 +103,7 @@ def course_detail(request, slug):
     if not course.is_advertised:
         if request.user.is_authenticated and resolve_course_access(request.user, slug).allowed:
             return redirect("courses:student_course", slug=slug)
-        return redirect("contacts:trial")
-    lessons = course.lessons.filter(is_published=True).order_by("sort_order", "id")
+        raise Http404
     form = CourseRequestForm(initial={
         "preferred_format": course.format,
         "verification_channel": CourseRequest.VERIFY_EMAIL,
@@ -111,14 +111,14 @@ def course_detail(request, slug):
 
     return render(request, "courses/course_detail.html", {
         "course": course,
-        "lessons": lessons,
+        "accessible": request.user.is_authenticated and resolve_course_access(request.user, slug).allowed,
         "form": form,
     })
 
 
 @require_POST
 def course_apply(request, slug):
-    course = get_object_or_404(Course, slug=slug, is_active=True)
+    course = get_object_or_404(Course, slug=slug, is_active=True, is_advertised=True)
     lessons = course.lessons.filter(is_published=True).order_by("sort_order", "id")
 
     now_ts = timezone.now().timestamp()
@@ -302,6 +302,7 @@ def student_course(request, slug):
     }
 
     lesson_rows = []
+    now = timezone.now()
 
     for lesson in lessons:
         progress = existing_progress.get(lesson.id)
@@ -315,6 +316,7 @@ def student_course(request, slug):
         lesson_rows.append({
             "lesson": lesson,
             "progress": progress,
+            "homework_status": homework_status(progress, now) if lesson.homework else None,
         })
 
     return render(request, "courses/student_course.html", {

@@ -28,7 +28,7 @@ HOME_COPY = {
             "Именно поэтому я создала Phoenix Song. Мне хочется, чтобы здесь музыка была не только навыком, который ты осваиваешь, но и источником вдохновения, свободы и новых открытий.",
         ],
         "community": [
-            "С нами уже занимаются ученики из США, Германии, Италии, Австралии и других стран.",
+            "С нами уже занимаются ученики из США, Германии, Китая, Австралии и других стран.",
             "Нас объединяют любовь к музыке, интерес к другим культурам и желание открывать новое. Ведь иногда одна песня может сказать больше, чем тысячи слов.",
         ],
         "final": [
@@ -65,7 +65,7 @@ HOME_COPY = {
             "That's why I created Phoenix Song. I want music here to be more than a skill you learn: I want it to be a source of inspiration, freedom and new discoveries.",
         ],
         "community": [
-            "Students from the USA, Germany, Italy, Australia and other countries are already learning with us.",
+            "Students from the USA, Germany, China, Australia and other countries are already learning with us.",
             "We're brought together by a love of music, an interest in other cultures and a desire to discover something new. After all, sometimes one song can say more than a thousand words.",
         ],
         "final": [

@@ -1,6 +1,7 @@
 .journal-page,.journal-article { padding: 96px 0 120px; }
 .journal-hero { max-width: 760px; margin-bottom: 54px; }
 .journal-hero h1,.journal-article h1 { max-width: 900px; margin: 0; }
+.journal-article h1 { font-size: clamp(30px, 4vw, 52px); overflow-wrap: anywhere; }
 .journal-hero p { max-width: 650px; margin-top: 20px; color: var(--text-soft); font-size: 1.2rem; }
 .journal-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 26px; }
 .journal-card { overflow: hidden; border: 1px solid rgba(214,168,79,.22); border-radius: 22px; background: rgba(255,255,255,.045); }

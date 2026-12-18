@@ -2,15 +2,15 @@
 <header class="site-header" id="sticky-header">
   <div class="container header-inner">
     <a class="site-logo" href="/" aria-label="Phoenix Song">
-      <img src="{% static 'images/branding/phoenix-emblem-120.webp' %}" width="48" height="58" alt="" decoding="async">
+      <img src="{% static 'images/branding/phoenix-approved-small-48.webp' %}" srcset="{% static 'images/branding/phoenix-approved-small-96.webp' %} 2x, {% static 'images/branding/phoenix-approved-small-144.webp' %} 3x" width="48" height="49" alt="" decoding="async">
       <span>Phoenix Song<small>{% b 'MUSIC SCHOOL' 'МУЗЫКАЛЬНАЯ ШКОЛА' %}</small></span>
     </a>
     <nav class="desktop-nav" aria-label="{% b 'Main navigation' 'Основное меню' %}">
       <a href="/">{% b 'Home' 'Главная' %}</a>
-      <a href="/journal/">{% b 'music blog' 'Наш блог' %}</a>
-      <a href="/#tuner">{% b 'Tuner' 'Тюнер' %}</a>
-      <a href="/#reviews">{% b 'Reviews' 'Отзывы' %}</a>
+      <a href="/#directions">{% b 'Learning' 'Обучение' %}</a>
       <a href="/courses/my/">{% b 'Student area' 'Кабинет' %}</a>
+      <a href="/journal/">{% b 'Music blog' 'Наш блог' %}</a>
+      <a href="/#reviews">{% b 'Reviews' 'Отзывы' %}</a>
       <a href="/contacts/">{% b 'Contact' 'Контакты' %}</a>
     </nav>
     <form class="language-switch" action="/i18n/setlang/" method="post" aria-label="{% b 'Language' 'Язык' %}">
@@ -21,6 +21,6 @@
     <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="{% b 'Menu' 'Меню' %}" data-mobile-toggle><span></span><span></span><span></span></button>
   </div>
   <nav class="mobile-nav container" id="mobile-menu" hidden aria-label="{% b 'Mobile navigation' 'Мобильное меню' %}">
-    <a href="/">{% b 'Home' 'Главная' %}</a><a href="/journal/">{% b 'music blog' 'Наш блог' %}</a><a href="/#tuner">{% b 'Tuner' 'Тюнер' %}</a><a href="/#reviews">{% b 'Reviews' 'Отзывы' %}</a><a href="/courses/my/">{% b 'Student area' 'Кабинет' %}</a><a href="/contacts/">{% b 'Contact' 'Контакты' %}</a><a class="btn btn-primary" href="{% url 'contacts:trial' %}">{% b 'Book a lesson' 'Записаться' %}</a>
+    <a href="/">{% b 'Home' 'Главная' %}</a><a href="/#directions">{% b 'Learning' 'Обучение' %}</a><a href="/courses/my/">{% b 'Student area' 'Кабинет' %}</a><a href="/journal/">{% b 'Music blog' 'Наш блог' %}</a><a href="/#reviews">{% b 'Reviews' 'Отзывы' %}</a><a href="/contacts/">{% b 'Contact' 'Контакты' %}</a><a class="btn btn-primary" href="{% url 'contacts:trial' %}">{% b 'Book a lesson' 'Записаться' %}</a>
   </nav>
 </header>

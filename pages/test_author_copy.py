@@ -116,7 +116,7 @@ class AuthorCopyTests(TestCase):
         for block in list(SOURCE.values())[:7]:
             paragraphs = select(home, f'{block["selector"]} .body-copy p')
             self.assertEqual(len(paragraphs), len(block["fields"][".body-copy"]))
-        for detail in ["Together with my team", "classical music education", "Viktor Tsoi", "Vladimir Vysotsky", "Brother 2…", "USA, Germany, Italy, Australia", "source of inspiration, freedom and new discoveries"]:
+        for detail in ["Together with my team", "classical music education", "Viktor Tsoi", "Vladimir Vysotsky", "Brother 2…", "USA, Germany, China, Australia", "source of inspiration, freedom and new discoveries"]:
             self.assertContains(response, detail)
 
     def test_admin_uses_blog_labels(self):

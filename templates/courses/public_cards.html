@@ -1,0 +1,24 @@
+{% load copy %}
+{% if course_cards %}
+  <div class="public-course-list">
+    {% for card in course_cards %}
+      <article class="public-course-card">
+        {% if card.course.cover_url %}<img class="public-course-cover" src="{{ card.course.cover_url }}" alt="" loading="lazy">{% endif %}
+        <div class="public-course-body">
+          <h3><a href="{{ card.course.get_absolute_url }}">{{ card.course.title }}</a></h3>
+          {% if card.course.short_description %}<p>{{ card.course.short_description }}</p>{% endif %}
+          <p class="public-course-facts">{{ card.course.get_format_display }}{% if card.course.duration %} · {{ card.course.duration }}{% endif %}{% if card.course.price %} · {{ card.course.price }}{% endif %}</p>
+          {% if card.accessible %}
+            <p class="public-course-access">{% b 'Access active' 'Доступ открыт' %}</p>
+            <a class="btn btn-primary compact" href="{% url 'courses:student_course' card.course.slug %}">{% b 'Open course' 'Открыть курс' %}</a>
+          {% else %}
+            <p class="public-course-access"><span aria-hidden="true">🔒</span> {% b 'Access after enrollment' 'Доступ после записи' %}</p>
+            <a class="btn btn-outline compact" href="{{ card.course.get_absolute_url }}">{% b 'Learn more' 'Подробнее' %}</a>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="body-copy">{% b 'Courses will appear here when enrollment opens.' 'Курсы появятся здесь после открытия записи.' %}</p>
+{% endif %}

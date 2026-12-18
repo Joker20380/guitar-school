@@ -32,7 +32,7 @@ class HomeRefreshTests(TestCase):
                 self.client.cookies["phoenix_songs_language"] = language
                 response = self.client.get("/")
                 home = parse_html(response.content.decode())
-                for anchor in ("tuner", "reviews"):
+                for anchor in ("directions", "reviews"):
                     self.assertEqual(len(select(home, f"#{anchor}")), 1)
                     for navigation in (".desktop-nav", ".mobile-nav"):
                         self.assertEqual(len(select(home, f"{navigation} a[href=/#{anchor}]")), 1)

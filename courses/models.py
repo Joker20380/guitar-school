@@ -352,6 +352,13 @@ class LessonProgress(models.Model):
     is_completed = models.BooleanField("Завершён", default=False)
     completed_at = models.DateTimeField("Дата завершения", null=True, blank=True)
     student_note = models.TextField("Заметка ученика", blank=True)
+    homework_due_at = models.DateTimeField("Срок домашнего задания", null=True, blank=True)
+    homework_approved = models.BooleanField("Домашнее задание проверено", default=False)
+    homework_approved_at = models.DateTimeField("Проверено в", null=True, blank=True)
+    homework_approved_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
+        related_name="approved_homework", verbose_name="Проверил",
+    )
 
     created_at = models.DateTimeField("Создан", auto_now_add=True)
     updated_at = models.DateTimeField("Обновлён", auto_now=True)
@@ -364,6 +371,15 @@ class LessonProgress(models.Model):
 
     def __str__(self):
         return f"{self.enrollment.student_name} — {self.lesson.title}"
+
+    def clean(self):
+        super().clean()
+        if self.enrollment_id and self.lesson_id and self.enrollment.course_id != self.lesson.course_id:
+            raise ValidationError("Урок должен принадлежать курсу зачисления.")
+        if self.homework_due_at and timezone.is_naive(self.homework_due_at):
+            raise ValidationError({"homework_due_at": "Укажите дату со временем и часовым поясом."})
+        if self.homework_approved and self.lesson_id and not self.lesson.homework:
+            raise ValidationError({"homework_approved": "У урока нет домашнего задания."})
 
 
 class TeacherSkill(models.Model):

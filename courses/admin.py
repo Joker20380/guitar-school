@@ -19,6 +19,7 @@ from .models import (
     LessonMaterial,
 )
 from .models import generate_access_token
+from .homework import record_homework_review
 
 
 class LessonInline(admin.StackedInline):
@@ -269,7 +270,8 @@ class CourseRequestAdmin(admin.ModelAdmin):
 class LessonProgressInline(admin.TabularInline):
     model = LessonProgress
     extra = 0
-    readonly_fields = ("created_at", "updated_at")
+    readonly_fields = ("homework_approved_at", "homework_approved_by", "created_at", "updated_at")
+    fields = ("lesson", "is_completed", "student_note", "homework_due_at", "homework_approved", "homework_approved_at", "homework_approved_by")
 
 
 class TeacherAssignmentInline(admin.TabularInline):
@@ -307,10 +309,23 @@ class CourseEnrollmentAdmin(admin.ModelAdmin):
     )
     inlines = (TeacherAssignmentInline, LessonProgressInline)
 
+    def save_formset(self, request, form, formset, change):
+        if formset.model is not LessonProgress:
+            return super().save_formset(request, form, formset, change)
+        instances = formset.save(commit=False)
+        for deleted in formset.deleted_objects:
+            deleted.delete()
+        for instance in instances:
+            edited = next((entry for entry in formset.forms if entry.instance is instance), None)
+            if edited and "homework_approved" in edited.changed_data:
+                record_homework_review(instance, request.user)
+            instance.save()
+        formset.save_m2m()
+
 
 @admin.register(LessonProgress)
 class LessonProgressAdmin(admin.ModelAdmin):
-    list_display = ("enrollment", "lesson", "is_completed", "completed_at", "updated_at")
+    list_display = ("enrollment", "lesson", "is_completed", "homework_due_at", "homework_approved", "updated_at")
     list_filter = ("is_completed", "lesson__course", "completed_at")
     search_fields = (
         "enrollment__student_name",
@@ -319,6 +334,12 @@ class LessonProgressAdmin(admin.ModelAdmin):
         "student_note",
     )
     raw_id_fields = ("enrollment", "lesson")
+    readonly_fields = ("homework_approved_at", "homework_approved_by")
+
+    def save_model(self, request, obj, form, change):
+        if "homework_approved" in form.changed_data:
+            record_homework_review(obj, request.user)
+        super().save_model(request, obj, form, change)
 
 
 @admin.register(TeacherSkill)

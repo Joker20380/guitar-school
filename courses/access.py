@@ -22,6 +22,10 @@ def resolve_course_access(user, slug):
         .first()
     )
 
+    return evaluate_course_enrollment(enrollment)
+
+
+def evaluate_course_enrollment(enrollment):
     if not enrollment:
         return CourseAccessResult(None, bt('You do not have access to this course.', 'У вас нет доступа к этому курсу.'))
 

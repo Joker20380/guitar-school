@@ -1,0 +1,8 @@
+{% load copy %}
+{% if row.progress.homework_due_at %}<p class="homework-due">{% b 'Due:' 'Срок:' %} {{ row.progress.homework_due_at|date:'d.m.Y H:i' }}</p>{% endif %}
+<p class="homework-status" role="status">
+  {% if row.homework_status == 'approved' %}{% b 'Reviewed ✓' 'Проверено ✓' %}
+  {% elif row.homework_status == 'overdue' %}{% b 'Overdue' 'Просрочено' %}
+  {% elif row.homework_status == 'soon' %}{% b 'Due soon' 'Срок приближается' %}
+  {% else %}{% b 'Not reviewed' 'Не проверено' %}{% endif %}
+</p>

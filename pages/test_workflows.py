@@ -108,7 +108,7 @@ class ContentWorkflowTests(TestCase):
 
     def test_all_public_surfaces_use_correct_blog_label_and_a9(self):
         exact_a9 = "Your guide to music from around the world. Discover artists, explore musical cultures, learn fascinating facts, get useful musical tips and find inspiration!"
-        for language, label in [("en", "music blog"), ("ru", "Наш блог")]:
+        for language, label in [("en", "Music blog"), ("ru", "Наш блог")]:
             self.client.cookies["phoenix_songs_language"] = language
             for url in ["/", "/contacts/", "/contacts/trial/", "/journal/", "/reviews/", "/accounts/login/", "/tuner/"]:
                 response = self.client.get(url)

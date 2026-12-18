@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}music blog | Phoenix Song{% endblock %}
+{% block title %}Music blog | Phoenix Song{% endblock %}
 {% block description %}Stories, guitar practice, songs and ideas from Phoenix Song Music School.{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'journal/css/journal.css' %}">{% endblock %}
 {% block content %}
 <section class="journal-page"><div class="container">
-  <header class="journal-hero"><span class="section-kicker">Phoenix Song</span><h1>music blog</h1><p>Your guide to music from around the world. Discover artists, explore musical cultures, learn fascinating facts, get useful musical tips and find inspiration!</p></header>
+  <header class="journal-hero"><span class="section-kicker">Phoenix Song</span><h1>Music blog</h1><p>Your guide to music from around the world. Discover artists, explore musical cultures, learn fascinating facts, get useful musical tips and find inspiration!</p></header>
   {% if articles %}<div class="journal-grid">
     {% for article in articles %}<article class="journal-card">
       {% if article.photo %}<a href="{{ article.get_absolute_url }}"><img src="{{ article.photo }}" alt="{{ article.title }}" loading="lazy"></a>{% endif %}

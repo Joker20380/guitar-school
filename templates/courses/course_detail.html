@@ -17,7 +17,7 @@
       <article class="course-main">
         <div class="course-badges">
           <span>{{ course.get_level_display }}</span>
-          <span>Online</span>
+          <span>{{ course.get_format_display }}</span>
           {% if course.duration %}
             <span>{{ course.duration }}</span>
           {% endif %}
@@ -27,37 +27,7 @@
 <h1>{{ course.title }}</h1>
         <p class="course-lead">{{ course.short_description }}</p>
 
-        <div class="course-description">
-          {{ course.description|linebreaks }}
-        </div>
-
-        <section class="lessons-section">
-          <div class="section-head">
-            <p class="section-kicker">Course program</p>
-            <h2>Course program</h2>
-          </div>
-
-          {% if lessons %}
-            <div class="lesson-list">
-              {% for lesson in lessons %}
-                <article class="lesson-card">
-                  <span class="lesson-number">{{ forloop.counter|stringformat:"02d" }}</span>
-                  <div>
-                    <h3>{{ lesson.title }}</h3>
-                    {% if lesson.short_description %}
-                      <p>{{ lesson.short_description }}</p>
-                    {% endif %}
-                    {% if lesson.online_meeting_url %}
-                      <small>The online lesson room is available after enrollment.</small>
-                    {% endif %}
-                  </div>
-                </article>
-              {% endfor %}
-            </div>
-          {% else %}
-            <p class="muted-text">The course program is coming soon.</p>
-          {% endif %}
-        </section>
+        {% if accessible %}<p><a class="btn btn-primary" href="{% url 'courses:student_course' course.slug %}">Open course</a></p>{% endif %}
       </article>
 
       <aside class="course-sidebar" id="apply">

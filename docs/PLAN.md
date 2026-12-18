@@ -2,13 +2,14 @@
 
 ## Current priority
 
-**GS-DECEMBER-20261218 — QUALIFIED, deployment gate in progress.**
+**GS-DECEMBER-20261218 — COMPLETE, published and checked.**
 
 Owner authorized necessary checks and publication. Qualified source:
 SQLite/PostgreSQL 102 tests, migration preservation rehearsal, Chromium
-EN/RU empty and populated catalog plus PDF/media. Production remains on
-`e408c99` until scoped predecessor/file checks, private backup/dump,
-fingerprint-preserving migration, school-only restart and HTTPS readback.
+EN/RU empty and populated catalog plus PDF/media. Production source
+`b5498e5` follows `e408c99`: 35 exact files, private backup/dump and checked
+checksums, fingerprint-preserving migration 0010 of 24 old tables, school-only
+restart and 12/12 HTTPS Chromium cases passed. Rollback preserves new DB activity.
 Physical iPhone/microphone remain separate unverified checks. Do not start
 unrelated queued work. See `docs/phoenix-song/2026-12-18-customer-followup.md`.
 

@@ -1,17 +1,22 @@
 # Phoenix Song — current status
 
-## 2026-12-18 — December customer follow-up, qualified candidate
+## 2026-12-18 — December customer follow-up, published and checked
 
 Branch `fix/phoenix-song-december-20261218` builds on modernization
-`76c1d10`; production remains `e408c99` pending the guarded rollout.
+`76c1d10`; production marker is `b5498e58880b86fbf9d591788b7a70a8189ac1ad`
+at 10:12:45 UTC, previous version `e408c99`.
 SQLite and PostgreSQL: 102 tests each (SQLite 2 declared skips);
 Chromium EN/RU 12 viewport combinations with empty and synthetic filled
 catalog, eight PDF/media combinations, migration 0009→0010 rehearsal,
 check and migration drift: PASS. No real student data copied into local tests.
-Owner has separately authorized publication and the required checks.
-Production predecessor, image and 0009 migration match; guarded scoped
-backup, original-data fingerprint, migration, installation and live HTTPS
-remain required. Real iPhone/microphone are unverified separate checks.
+Owner separately authorized publication and the required checks. Exact
+production-image suite passed 102/102 without skips. All 35 runtime hashes,
+private source/database backup checksums and old data in 24 tables verified;
+`courses.0010` applied with the existing DB/environment and only school web
+restarted. Live HTTPS Chromium EN/RU 12/12 passed, header logo, favicon and OG
+load, and private_media remains 404. Backups and rollback are private under
+`/opt/apps/guitar-school/backups/december-20261218/`; never restore old DB over
+new activity. Real iPhone/microphone are separate unverified checks.
 See [qualification and rollback](phoenix-song/2026-12-18-customer-followup.md).
 
 ## 2026-11-30 — GS-MATERIAL-PREVIEW-20261130, published and verified

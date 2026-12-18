@@ -1,5 +1,19 @@
 # Phoenix Song — current status
 
+## 2026-12-18 — December customer follow-up, qualified candidate
+
+Branch `fix/phoenix-song-december-20261218` builds on modernization
+`76c1d10`; production remains `e408c99` pending the guarded rollout.
+SQLite and PostgreSQL: 102 tests each (SQLite 2 declared skips);
+Chromium EN/RU 12 viewport combinations with empty and synthetic filled
+catalog, eight PDF/media combinations, migration 0009→0010 rehearsal,
+check and migration drift: PASS. No real student data copied into local tests.
+Owner has separately authorized publication and the required checks.
+Production predecessor, image and 0009 migration match; guarded scoped
+backup, original-data fingerprint, migration, installation and live HTTPS
+remain required. Real iPhone/microphone are unverified separate checks.
+See [qualification and rollback](phoenix-song/2026-12-18-customer-followup.md).
+
 ## 2026-11-30 — GS-MATERIAL-PREVIEW-20261130, published and verified
 
 Selected owner request: uploaded PDFs should open separately, and all lesson

@@ -14,7 +14,7 @@ class FaviconTests(TestCase):
                     self.assertContains(self.client.get(route), f'href="{icon}"')
 
     def test_conventional_favicon_url_redirects_to_an_existing_asset(self):
-        asset = "images/branding/phoenix-emblem-60.webp"
+        asset = "images/branding/phoenix-icon-48.png"
         self.assertIsNotNone(finders.find(asset))
         response = self.client.get(reverse("pages:favicon"))
         self.assertEqual(response.status_code, 301)

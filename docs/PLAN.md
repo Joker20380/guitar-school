@@ -2,6 +2,18 @@
 
 ## Current priority
 
+**GS-DECEMBER-20261218 — QUALIFIED, deployment gate in progress.**
+
+Owner authorized necessary checks and publication. Qualified source:
+SQLite/PostgreSQL 102 tests, migration preservation rehearsal, Chromium
+EN/RU empty and populated catalog plus PDF/media. Production remains on
+`e408c99` until scoped predecessor/file checks, private backup/dump,
+fingerprint-preserving migration, school-only restart and HTTPS readback.
+Physical iPhone/microphone remain separate unverified checks. Do not start
+unrelated queued work. See `docs/phoenix-song/2026-12-18-customer-followup.md`.
+
+## Previous completed priority
+
 **GS-MATERIAL-PREVIEW-20261130 — COMPLETE, published and verified.**
 
 Production source: `e408c99c515e1d5ae159fe57c9c6bf3da5b7aae8`.

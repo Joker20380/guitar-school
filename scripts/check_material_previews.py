@@ -88,7 +88,8 @@ with tempfile.TemporaryDirectory(prefix="phoenix-material-check-") as temporary:
     results = []
     try:
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(channel="chromium")
+            executable = os.environ.get("CHROMIUM_EXECUTABLE_PATH")
+            browser = playwright.chromium.launch(executable_path=executable, channel=None if executable else "chromium")
             recorder = browser.new_page()
             video_bytes = recorder.evaluate("""async () => {
                 const canvas = document.createElement('canvas');
@@ -163,7 +164,10 @@ with tempfile.TemporaryDirectory(prefix="phoenix-material-check-") as temporary:
                         pdf_card.locator("a[href$='?download=1']").click()
                     download = download_info.value
                     assert download.suggested_filename == "practice.pdf"
-                    assert Path(download.path()).read_bytes() == pdf_bytes.getvalue()
+                    with tempfile.TemporaryDirectory(prefix="phoenix-pdf-download-") as download_dir:
+                        downloaded = Path(download_dir) / "practice.pdf"
+                        download.save_as(downloaded)
+                        assert downloaded.read_bytes() == pdf_bytes.getvalue()
                     assert not errors, errors
                     if width in (390, 1440):
                         pdf_card.screenshot(path=str(options.output / f"pdf-{language}-{width}.png"))

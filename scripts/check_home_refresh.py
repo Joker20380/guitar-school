@@ -1,5 +1,6 @@
 import argparse
 import json
+import os
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -14,7 +15,7 @@ options.output.mkdir(parents=True, exist_ok=True)
 results = []
 
 with sync_playwright() as playwright:
-    browser = playwright.chromium.launch(args=["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"])
+    browser = playwright.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE_PATH") or None, args=["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"])
     for width in (320, 390, 768, 1024, 1280, 1440):
         for language in ("en", "ru"):
             context = browser.new_context(viewport={"width": width, "height": 1000}, reduced_motion="reduce")

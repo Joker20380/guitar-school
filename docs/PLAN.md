@@ -2,6 +2,17 @@
 
 ## Current priority
 
+## 2026-12-23 — GS-HOME-HYPHEN-20261223: COMPLETE, published
+
+Owner requested the production homepage spelling correction:
+`Онлайн занятия по всему миру` → `Онлайн-занятия по всему миру`.
+Published 11:26:18 UTC as a one-file patch over production `b5498e5`.
+Template compilation and public HTTPS RU/EN checks passed; only school web
+restarted. No database, environment, dependency or other service changes.
+[Receipt and rollback](phoenix-song/2026-12-23-home-hyphen.md).
+
+## Previous completed priority
+
 **GS-DECEMBER-20261218 — COMPLETE, published and checked.**
 
 Owner authorized necessary checks and publication. Qualified source:

@@ -1,5 +1,15 @@
 # Phoenix Song — current status
 
+## 2026-12-23 — GS-HOME-HYPHEN-20261223: COMPLETE, published
+
+Owner requested the production homepage spelling correction:
+`Онлайн занятия по всему миру` → `Онлайн-занятия по всему миру`.
+Published 11:26:18 UTC as a one-file patch over production `b5498e5`.
+Template compilation and public HTTPS RU/EN checks passed; only school web
+restarted. No database, environment, dependency or other service changes.
+[Receipt and rollback](phoenix-song/2026-12-23-home-hyphen.md).
+
+
 ## 2026-12-18 — December customer follow-up, published and checked
 
 Branch `fix/phoenix-song-december-20261218` builds on modernization
